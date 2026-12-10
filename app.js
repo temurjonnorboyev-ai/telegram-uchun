@@ -321,7 +321,8 @@ function updateAdminUi() {
   addButton.querySelector("span:last-child").textContent = addLabel;
   emptyAddButton.hidden = !isAdmin;
   emptyAddButton.querySelector("span:last-child").textContent = addLabel;
-  document.querySelector("#emptyLoginButton").hidden = isAdmin;
+  document.querySelector("#emptyLoginButton").hidden = true;
+  document.querySelector("#accountButton").hidden = !isAdmin;
   document.querySelector("#accountButton").textContent = isAdmin ? "Chiqish" : "Admin kirish";
   document.querySelector("#adminForm").hidden = !isOwner();
 }
