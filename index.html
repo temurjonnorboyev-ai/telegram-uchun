@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0d10" />
+    <title>Marvel Dunyo - Video kutubxonasi</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Marvel Dunyo bosh sahifa">
+        <span class="brand-mark">M</span>
+        <span>Marvel Dunyo</span>
+      </a>
+
+      <nav class="nav" aria-label="Asosiy menyu">
+        <button class="nav-item active" data-category="all">
+          <span class="nav-icon" aria-hidden="true">▦</span>
+          <span>Barcha media</span>
+        </button>
+        <button class="nav-item" data-category="video">
+          <span class="nav-icon" aria-hidden="true">▶</span>
+          <span>Videolar</span>
+        </button>
+        <button class="nav-item" data-category="comics">
+          <span class="nav-icon" aria-hidden="true">▤</span>
+          <span>Komikslar</span>
+        </button>
+        <button class="nav-item" data-category="image">
+          <span class="nav-icon" aria-hidden="true">◫</span>
+          <span>Rasmlar</span>
+        </button>
+        <button class="nav-item" data-category="favorites">
+          <span class="nav-icon" aria-hidden="true">♡</span>
+          <span>Sevimlilar</span>
+        </button>
+        <button class="nav-item" id="adminNavButton">
+          <span class="nav-icon" aria-hidden="true">⚙</span>
+          <span>Adminlar</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-row"><span>Xotira</span><strong id="storageSize">0 MB</strong></div>
+        <div class="storage-track"><span id="storageBar"></span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">M</span><strong>Marvel Dunyo</strong></div>
+        <label class="search" for="searchInput">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Videolarni izlash" autocomplete="off" />
+        </label>
+        <button class="add-button" id="addButton" hidden><span aria-hidden="true">＋</span><span>Video qo‘shish</span></button>
+        <button class="account-button" id="accountButton">Admin kirish</button>
+        <input id="fileInput" type="file" accept="video/*,image/*,.pdf,.cbz,.cbr,.epub" multiple hidden />
+      </header>
+
+      <section class="library">
+        <div class="library-heading">
+          <div>
+            <p class="eyebrow" id="viewLabel">Kutubxona</p>
+            <h1 id="pageTitle">Barcha media</h1>
+          </div>
+          <div class="view-tools">
+            <select id="sortSelect" aria-label="Saralash">
+              <option value="newest">Eng yangisi</option>
+              <option value="oldest">Eng eskisi</option>
+              <option value="name">Nomi bo‘yicha</option>
+              <option value="size">Xajmi bo‘yicha</option>
+            </select>
+            <div class="layout-toggle" aria-label="Ko‘rinish">
+              <button id="gridView" class="active" aria-label="Panjara ko‘rinishi">▦</button>
+              <button id="listView" aria-label="Ro‘yxat ko‘rinishi">☷</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="videoGrid" class="video-grid"></div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">▶</div>
+          <h2>Media kutubxonasi bo‘sh</h2>
+          <p>Kompyuterdan video, komiks yoki rasm qo‘shing.</p>
+          <button class="add-button empty-add" id="emptyAddButton" hidden><span aria-hidden="true">＋</span> Video qo‘shish</button>
+          <button class="account-button empty-login" id="emptyLoginButton">Admin sifatida kirish</button>
+        </div>
+
+        <div id="dropOverlay" class="drop-overlay"><div>Videoni bu yerga tashlang</div></div>
+      </section>
+    </main>
+
+    <dialog id="playerDialog" class="player-dialog">
+      <button id="closePlayer" class="close-player" aria-label="Yopish">×</button>
+      <video id="mainPlayer" controls autoplay></video>
+      <img id="mainImage" class="main-image" alt="" />
+      <iframe id="comicViewer" class="comic-viewer" title="Komiks ko‘rish oynasi"></iframe>
+      <div class="player-info">
+        <h2 id="playerTitle"></h2>
+        <p id="playerMeta"></p>
+      </div>
+    </dialog>
+
+    <dialog id="loginDialog" class="auth-dialog">
+      <form id="loginForm" method="dialog">
+        <button class="dialog-close" type="button" data-close="loginDialog" aria-label="Yopish">×</button>
+        <p class="eyebrow">Xavfsizlik</p>
+        <h2>Admin kirishi</h2>
+        <label>Login<input id="loginName" name="name" autocomplete="username" required /></label>
+        <label>PIN-kod<input id="loginPin" name="pin" type="password" inputmode="numeric" maxlength="32" autocomplete="current-password" required /></label>
+        <p id="loginError" class="form-error" aria-live="polite"></p>
+        <button class="primary-button" type="submit">Kirish</button>
+      </form>
+    </dialog>
+
+    <dialog id="adminDialog" class="admin-dialog">
+      <div class="admin-header">
+        <div><p class="eyebrow">Boshqaruv</p><h2>Adminlar</h2></div>
+        <button class="dialog-close" type="button" data-close="adminDialog" aria-label="Yopish">×</button>
+      </div>
+      <form id="adminForm" class="admin-form">
+        <input id="newAdminName" placeholder="Yangi admin login" autocomplete="off" required />
+        <input id="newAdminPin" placeholder="PIN-kod" type="password" inputmode="numeric" maxlength="32" required />
+        <button class="primary-button" type="submit">Qo‘shish</button>
+      </form>
+      <div id="adminList" class="admin-list"></div>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
